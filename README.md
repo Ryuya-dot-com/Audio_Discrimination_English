@@ -1,49 +1,107 @@
-# Audio Discrimination Battery (Integrated)
+# Audio Discrimination Battery
 
-Integrated version for running four discrimination tasks back-to-back on one page. To avoid revealing details to participants, the UI shows dummy labels (Listening Task 1–4) while the CSV preserves the actual task names. Task order is deterministically shuffled based on the participant ID.
+English · [日本語の使い方](https://github.com/Ryuya-dot-com/Audio_Discrimination#readme)
 
-## Dummy code mapping (for researchers)
-- Listening Task 1: Pitch discrimination
-- Listening Task 2: Formant discrimination
-- Listening Task 3: Duration discrimination
-- Listening Task 4: Rise time discrimination
-- The mappings and stimulus settings are not shown to participants.
+## Overview
 
-## Required files and placement
-- Place this folder `audio_discrimination` alongside each task folder at the same level. Example:  
-  ```
-  .../Discrimination/
-    ├ audio_discrimination/
-    ├ duration_discrimination/
-    ├ formant_discrimination/
-    ├ pitch_discrimination/
-    └ risetime_discrimination/
-  ```
-- Use each task's `Stimuli/1.flac` through `Stimuli/101.flac` as-is. Do not rename files or change paths.
+Listen to three sounds and decide whether the first or the third differs from the other two. Each task adjusts the difference based on your answers to estimate how small a difference you can detect.
+
+## Run online
+
+**[Start all four tasks in the full battery](https://ryuya-dot-com.github.io/Audio_Discrimination_English/)**<br>
+Complete the tasks in one session, then select **Download results** to save one CSV file for all four tasks.
+
+**Run a single task**<br>
+[Task 1](https://ryuya-dot-com.github.io/Audio_Discrimination_English/pitch_discrimination/) · [Task 2](https://ryuya-dot-com.github.io/Audio_Discrimination_English/formant_discrimination/) · [Task 3](https://ryuya-dot-com.github.io/Audio_Discrimination_English/duration_discrimination/) · [Task 4](https://ryuya-dot-com.github.io/Audio_Discrimination_English/risetime_discrimination/)<br>
+The CSV download starts automatically when the task ends.
+
+To keep the task names hidden from participants, share **only the full battery link**. The individual task URLs, their browser tab titles and the researcher notes below reveal the task names.
 
 ## How to use
-1. Open `audio_discrimination/index.html` in a browser (local or GitHub Pages both work).
-2. Enter the participant ID and click "Set order and continue" to fix the order for this run.  
-   - The same ID yields the same order; a different ID produces a new order.
-3. Follow the on-screen flow: run Practice (5 trials using stimuli 1 and 100 with feedback), then start the main task with Space or the button (main task has no feedback/progress display).
-4. After all four tasks finish, click "Download results" to obtain the CSV of all trials.
 
-## Data output
-- File name: `<participant-id>_audio_discrimination.csv`
-- Key columns:  
-  - `subject_id` / `task_id` / `task_label` / `task_order`  
-  - `trial`, `stimulus_step`, `odd_position`, `correct_answer`, `response`, `correct`, `rt_ms`  
-  - `num_reversals_after`, `step_before`, `step_after`, `step_size_used`, `mean_reversal_so_far`, `threshold_estimate`
-- When a task ends, its threshold (mean of reversals) is shown on-screen and added to the summary.
-  - The CSV `task_label` keeps the actual task name (e.g., Pitch discrimination) while the UI shows only the dummy label.
+1. **Enter your participant ID.** For the full battery, select **Set order and continue**, check the order and select **Start first task**. For a single task, select **Go to instructions**.
+2. Select **Start practice**. Listen to all three sounds. When the buttons become available, select **1** if the first sound differed or **3** if the last sound differed. Each task has five practice trials with feedback after each answer.
+3. Press **Space** or select **Start main task** (**Start main run** in a single task). Respond in the same way as in practice. The main trials show no feedback or trial count.
+4. **Save the results.** In the full battery, select **Next task** after each of the first three tasks. After the fourth, select **View results** → **Download results**. If a single task does not download the CSV automatically, select **Download results**.
 
-## Parameter highlights
-- Main trials: up to 75 trials or stop after 7 reversals
-- Practice trials: 5 trials using stimuli 1 and 100 (Space/button to start main after practice)
-- Feedback: shown only during practice
-- Progress indicator: shown only during practice
-- Timing: inter-stimulus 500 ms / post-sequence 500 ms / post-response 1000 ms
+**Check that the CSV has been saved before closing or reloading the page.** Unsaved results will be lost. Entering the same ID again does not resume a session.
 
-## Notes
-- Changing folder names or stimulus paths will break playback. Deploy without altering the structure.
-- Results live in browser memory; closing the page clears them. Download the CSV when you finish.
+## Reading the results and CSV
+
+Each task displays an estimated threshold when it ends. The full battery also shows all four estimates together at the end. The CSV contains **one row per main trial** and excludes practice trials.
+
+- **Full battery (18 columns)** — For participant `S01`, the filename is `S01_audio_discrimination.csv`. Read `threshold_estimate` for each `task_id`. Every row for a task carries its final estimate.
+- **Single task (13 columns)** — The filename follows the pattern `<participant_id>_<task_id>_discrimination.csv`. Read `mean_reversal_so_far` in the last row for the final estimate.
+
+A reversal occurs when the direction of the step adjustment changes. The threshold is the mean stimulus step at these reversals, excluding the first. It is blank if there were fewer than two reversals.
+
+<details>
+<summary>View all CSV fields</summary>
+
+| 13 fields shared by both versions | Meaning |
+| --- | --- |
+| `subject_id` | Participant ID entered at the start |
+| `trial` | Main trial number, starting at 1 within each task |
+| `stimulus_step` | Step of the different sound presented on this trial |
+| `odd_position`, `correct_answer` | Position of the different sound and the correct button, both 1 or 3 |
+| `response`, `correct` | Button selected and whether it was correct (1 for correct, 0 for incorrect) |
+| `rt_ms` | Milliseconds from when the buttons become available until the participant responds |
+| `step_before`, `step_after` | Step before and after the adjustment for this response |
+| `step_size_used` | Step size set for this trial. The actual change can be zero. |
+| `num_reversals_after` | Cumulative reversal count after this response |
+| `mean_reversal_so_far` | Running mean of reversal steps, excluding the first reversal |
+
+| 5 additional fields in the full battery | Meaning |
+| --- | --- |
+| `task_id`, `task_label` | Task identifier and full task name |
+| `task_order` | Position of the task in this participant’s session (1–4) |
+| `stimulus_requested_step` | Step requested by the program |
+| `threshold_estimate` | Final threshold for the task, rounded to two decimal places |
+
+</details>
+
+## Task design and measurement
+
+<details>
+<summary>View task names and settings for researchers</summary>
+
+| Participant label | Task ID | Task name |
+| --- | --- | --- |
+| Listening Task 1 | `pitch` | Pitch discrimination |
+| Listening Task 2 | `formant` | Formant discrimination |
+| Listening Task 3 | `duration` | Duration discrimination |
+| Listening Task 4 | `risetime` | Rise time discrimination |
+
+For example, participant `S01` receives `S01_formant_discrimination.csv` after completing Listening Task 2 on its own.
+
+- **Task order** — The same participant ID gives the same order in the full battery. Different IDs can produce the same order. The number in the participant label identifies the task. For example, if Listening Task 2 comes first, `task_id` is `formant` and `task_order` is `1`.
+- **Practice** — The standard sound uses step 1 and the different sound uses step 100.
+- **Main trials** — The different sound starts at step 51. Responses adjust the step within the range 2–101. The step size decreases from 10 to 5, then 2 and finally 1 as reversals accumulate. Each task ends after 75 trials or 7 reversals, whichever comes first.
+- **Timing** — The program waits 500 ms between sounds, 500 ms after the third sound before enabling responses and 1,000 ms after each response.
+
+</details>
+
+## Run locally
+
+1. On GitHub, select **Code** → **Download ZIP** and extract the entire repository.
+2. For the full battery, open the top-level `index.html` in a browser. For a single task, open `index.html` inside that task’s folder.
+3. Keep the file names and folder structure intact so the audio can load. Each task folder contains its own script and 101 audio files.
+
+```text
+Audio_Discrimination_English-main/
+├── index.html
+├── script.js
+├── pitch_discrimination/
+│   ├── index.html
+│   ├── pitch_discrimination.js
+│   └── Stimuli/  (1.flac … 101.flac)
+├── formant_discrimination/
+├── duration_discrimination/
+└── risetime_discrimination/
+```
+
+## Practical notes
+
+- Use a study ID in place of a name. The ID appears in both the CSV filename and the data.
+- Check audio playback and CSV downloads on the device and browser you plan to use.
+- If you hear no sound, check that the tab is unmuted and the intended output device is selected. Check your connection if running online, or the task’s `Stimuli` folder if running locally.
