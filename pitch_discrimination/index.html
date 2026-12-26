@@ -2,119 +2,100 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pitch Discrimination</title>
   <style>
-    :root {
-      --bg: #0f172a;
-      --card: #111827;
-      --accent: #38bdf8;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-      --border: #1f2937;
-      --success: #34d399;
-      --error: #f87171;
-    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Helvetica Neue", Arial, sans-serif;
-      background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.08), transparent 30%),
-                  radial-gradient(circle at 80% 0%, rgba(139, 92, 246, 0.08), transparent 25%),
-                  var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
+      background: #191a1c;
+      color: #f2f2f2;
+      font: 1rem/1.65 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    main {
+      display: grid;
       align-items: center;
-      padding: 24px;
+      min-height: 100vh;
+      min-height: 100svh;
+      max-width: 44rem;
+      margin: auto;
+      padding: 2rem 1rem;
     }
-    main { width: min(960px, 100%); }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-      display: none;
-    }
+    .card { display: none; min-width: 0; }
     .card.active { display: block; }
-    h1, h2 { margin: 0 0 12px; letter-spacing: 0.02em; }
-    p { margin: 0 0 12px; color: var(--muted); line-height: 1.6; }
-    .stack { display: flex; flex-direction: column; gap: 16px; }
-    label { color: var(--text); font-weight: 600; }
-    input[type="text"] {
+    #setup { width: min(100%, 32rem); margin: auto; }
+    h1, h2 { margin: 0 0 1rem; font-size: 1.625rem; line-height: 1.35; text-wrap: balance; }
+    p { margin: 0 0 1rem; }
+    .tag, .status { color: #c1c3c6; font-size: .9375rem; }
+    .tag { margin-bottom: .5rem; }
+    label { display: block; font-weight: 600; margin-bottom: .5rem; }
+    button, input {
+      font: inherit;
+      line-height: 1.5;
+      min-height: 2.75rem;
+      max-width: 100%;
+      padding: .75rem 1rem;
+      border-radius: .25rem;
+      border: 1px solid #929599;
+    }
+    input {
+      display: block;
       width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #0b1220;
-      color: var(--text);
-      font-size: 16px;
+      background: transparent;
+      color: inherit;
     }
+    input::placeholder { color: #a8aaad; opacity: 1; }
     button {
-      border: none;
-      border-radius: 12px;
-      padding: 12px 18px;
-      font-size: 16px;
+      background: #ededee;
+      border-color: transparent;
+      color: #191a1c;
+      font-weight: 600;
+      overflow-wrap: anywhere;
       cursor: pointer;
-      color: #0b1220;
-      background: var(--accent);
-      font-weight: 700;
-      transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms ease;
     }
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      transform: none;
-      box-shadow: none;
-    }
-    button:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.35);
-    }
-    .button-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    button:active:not(:disabled) { background: #d1d2d3; }
+    button:disabled { background: #303135; color: #b8babe; cursor: default; }
+    :focus-visible { outline: 3px solid #fff; outline-offset: .25rem; }
+    .button-row, .stack > button { margin-top: 1.5rem; }
+    #practiceStatus { margin: 1.5rem 0 0; }
+    #startTest:disabled, #startPractice:has(+ #startTest:enabled) { display: none; }
+
+    #trial { text-align: center; }
+    #trialHeading { font-size: 1.25rem; margin-bottom: .75rem; }
+    #trialPrompt { text-wrap: balance; }
     .response-buttons {
       display: flex;
       justify-content: center;
       gap: 40px;
-      margin-top: 20px;
+      margin-block: 2rem;
     }
     .response-buttons button {
       width: 120px;
       height: 120px;
-      font-size: 64px;
-      border-radius: 18px;
-      background: #111827;
-      color: var(--text);
-      border: 2px solid var(--border);
+      padding: 0;
+      background: transparent;
+      color: #f2f2f2;
+      border: 2px solid currentColor;
+      font: 500 64px/1 system-ui, sans-serif;
     }
-    .tag {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.18);
-      color: var(--text);
-      font-size: 14px;
-      margin-bottom: 8px;
+    .response-buttons button:active:not(:disabled) { background: #303135; }
+    .response-buttons button:disabled { color: #929599; border-color: #616468; }
+    /* The same practice message is written to both status elements. Show it once. */
+    #trial .status { min-height: 3.3em; margin: 0; font-size: 1rem; }
+    #feedback:empty, #playbackStatus:has(+ #feedback:not(:empty)) { display: none; }
+    .feedback.correct { color: #a9d9b8; }
+    .feedback.incorrect { color: #f3b2ad; }
+    @media (max-width: 640px) {
+      #trialPrompt { min-height: 3.3em; }
+      .response-buttons { gap: 1rem; }
+      .response-buttons button { width: 96px; height: 96px; font-size: 48px; }
     }
-    .feedback {
-      min-height: 24px;
-      margin-top: 12px;
-      font-weight: 600;
-    }
-    .feedback.correct { color: var(--success); }
-    .feedback.incorrect { color: var(--error); }
-    .status { color: var(--muted); }
   </style>
 </head>
 <body>
   <main>
     <section id="setup" class="card active">
-      <div class="tag">Listening Task 1</div>
       <h1>Listening Task 1</h1>
       <div class="stack">
         <p>Please enter the participant ID before starting.</p>
@@ -133,27 +114,26 @@
       <p>The odd sound is always in position 1 or 3. After playback, choose which one is different.</p>
       <p>Start with practice using widely spaced stimuli to get used to the procedure.</p>
       <p>Practice is 5 trials with feedback. When finished, press Space or use the button to begin the main run.</p>
+      <p id="practiceStatus" class="status">After 5 practice trials, start the main run with Space or the button.</p>
       <div class="button-row">
         <button id="startPractice">Start practice</button>
         <button id="startTest" disabled>Start main run (Space also works)</button>
       </div>
-      <p id="practiceStatus" class="status">After 5 practice trials, start the main run with Space or the button.</p>
     </section>
 
     <section id="trial" class="card">
-      <div class="tag" id="sessionTag">Listening Task 1</div>
+      <div id="sessionTag" hidden>Listening Task 1</div>
       <h2 id="trialHeading">Listening Task 1</h2>
       <p id="trialPrompt">Which of the sounds is different? (1 or 3)</p>
-      <p id="playbackStatus" class="status">Playing audio...</p>
       <div class="response-buttons">
         <button id="choose1" data-choice="1" disabled>1</button>
         <button id="choose3" data-choice="3" disabled>3</button>
       </div>
+      <p id="playbackStatus" class="status">Playing audio...</p>
       <p id="feedback" class="feedback status"></p>
     </section>
 
     <section id="complete" class="card">
-      <div class="tag">Complete</div>
       <h2>Thank you</h2>
       <p>The test is complete. You can download the results as CSV.</p>
       <p id="thresholdText" class="status"></p>
