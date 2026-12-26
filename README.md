@@ -12,10 +12,16 @@ Listen to three sounds and decide whether the first or the third differs from th
 Complete the tasks in one session, then select **Download results** to save one CSV file for all four tasks.
 
 **Run a single task**<br>
-[Task 1](https://ryuya-dot-com.github.io/Audio_Discrimination_English/pitch_discrimination/) · [Task 2](https://ryuya-dot-com.github.io/Audio_Discrimination_English/formant_discrimination/) · [Task 3](https://ryuya-dot-com.github.io/Audio_Discrimination_English/duration_discrimination/) · [Task 4](https://ryuya-dot-com.github.io/Audio_Discrimination_English/risetime_discrimination/)<br>
 The CSV download starts automatically when the task ends.
 
-To keep the task names hidden from participants, share **only the full battery link**. The individual task URLs, their browser tab titles and the researcher notes below reveal the task names.
+| Single task | Instructions and settings |
+| --- | --- |
+| [Start Task 1](https://ryuya-dot-com.github.io/Audio_Discrimination_English/pitch_discrimination/) | [Task 1 guide](https://github.com/Ryuya-dot-com/Audio_Discrimination_English/blob/main/pitch_discrimination/README.md) |
+| [Start Task 2](https://ryuya-dot-com.github.io/Audio_Discrimination_English/formant_discrimination/) | [Task 2 guide](https://github.com/Ryuya-dot-com/Audio_Discrimination_English/blob/main/formant_discrimination/README.md) |
+| [Start Task 3](https://ryuya-dot-com.github.io/Audio_Discrimination_English/duration_discrimination/) | [Task 3 guide](https://github.com/Ryuya-dot-com/Audio_Discrimination_English/blob/main/duration_discrimination/README.md) |
+| [Start Task 4](https://ryuya-dot-com.github.io/Audio_Discrimination_English/risetime_discrimination/) | [Task 4 guide](https://github.com/Ryuya-dot-com/Audio_Discrimination_English/blob/main/risetime_discrimination/README.md) |
+
+To keep the task names hidden from participants, share **only the full battery link**. The individual task URLs, browser tab titles, task guides and researcher notes below reveal the task names.
 
 ## How to use
 
